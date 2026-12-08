@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CINEMA UZ — o‘zbek, rus va jahon kinolari katalogi">
+  <title>CINEMA UZ | Kino olami</title>
+  <link rel="preconnect" href="https://image.tmdb.org">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="#home">CINEMA<span>UZ</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menyu">☰</button>
+  <nav id="nav">
+    <a href="#home">Bosh sahifa</a>
+    <a href="#catalog">Kinolar</a>
+    <a href="#catalog" data-filter-link="Serial">Seriallar</a>
+    <a href="#genres">Janrlar</a>
+    <a href="#about">Biz haqimizda</a>
+  </nav>
+  <div class="header-actions">
+    <button class="round-btn" id="themeBtn" aria-label="Tun yoki kun rejimi">☼</button>
+    <button class="login-btn" id="loginBtn">Kirish</button>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">● SIZNING KINO OLAMINGIZ</span>
+      <h1>Har bir hikoya <span>yangi olam.</span></h1>
+      <p>O‘zbek, rus va jahon kinosining sara namunalarini kashf eting. Sevimli filmingizni toping va o‘z ro‘yxatingizni yarating.</p>
+      <div class="hero-buttons">
+        <a href="#catalog" class="primary-btn">Kinolarni ko‘rish <b>→</b></a>
+        <a href="#about" class="secondary-btn">Biz haqimizda</a>
+      </div>
+      <div class="stats">
+        <div><b>30+</b><small>Kino tanlovi</small></div>
+        <div><b>3</b><small>Kino yo‘nalishi</small></div>
+        <div><b>HD</b><small>Posterlar</small></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-glow"></div>
+      <img id="heroImage" src="https://image.tmdb.org/t/p/w780/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg" alt="Tavsiya etilgan kino posteri">
+      <div class="hero-rating">★ 8.8 <small>Tomoshabinlar tanlovi</small></div>
+    </div>
+  </section>
+
+  <section class="carousel-section">
+    <div class="section-top">
+      <div><span class="eyebrow">HAFTANING SARALANGANLARI</span><h2>Diqqat markazida<span>.</span></h2></div>
+      <div class="carousel-controls">
+        <button id="prevSlide" aria-label="Oldingi kino">←</button>
+        <button id="nextSlide" aria-label="Keyingi kino">→</button>
+      </div>
+    </div>
+    <div class="carousel" id="carousel">
+      <div class="slide-image">
+        <img id="slideImage" src="" alt="Kino posteri">
+      </div>
+      <div class="slide-content">
+        <span class="eyebrow" id="slideCategory">TAVSIYA ETILGAN</span>
+        <h2 id="slideTitle">Oppenheimer</h2>
+        <div class="slide-meta" id="slideMeta"></div>
+        <p id="slideDescription"></p>
+        <button class="primary-btn" id="slideDetails">Batafsil ma’lumot →</button>
+      </div>
+      <div class="slide-number" id="slideNumber">01 / 06</div>
+    </div>
+    <div class="dots" id="carouselDots"></div>
+  </section>
+
+  <section class="features">
+    <div><span>▣</span><b>Katta katalog</b><small>Turli mamlakatlar filmlari</small></div>
+    <div><span>⌕</span><b>Tez qidiruv</b><small>Kerakli filmni toping</small></div>
+    <div><span>♡</span><b>Sevimlilar</b><small>O‘zingizga ro‘yxat tuzing</small></div>
+    <div><span>◐</span><b>Tun va kun</b><small>Ko‘rinishni o‘zgartiring</small></div>
+  </section>
+
+  <section class="catalog section" id="catalog">
+    <div class="section-top catalog-top">
+      <div>
+        <span class="eyebrow">SIZ UCHUN TANLANDI</span>
+        <h2>Kino katalogi<span>.</span></h2>
+        <p>Kayfiyatingizga mos filmni tanlang.</p>
+      </div>
+      <div class="catalog-tools">
+        <input id="searchInput" type="search" placeholder="Kino nomini qidiring...">
+        <select id="sortSelect">
+          <option value="popular">Tavsiya etilgan</option>
+          <option value="rating">Reytingi yuqori</option>
+          <option value="newest">Yangi filmlar</option>
+          <option value="az">A dan Z gacha</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filters" id="genres">
+      <button class="filter active" data-filter="Barchasi">Barchasi</button>
+      <button class="filter" data-filter="O‘zbek">O‘zbek</button>
+      <button class="filter" data-filter="Rus">Rus</button>
+      <button class="filter" data-filter="Jahon">Jahon</button>
+      <button class="filter" data-filter="Jangari">Jangari</button>
+      <button class="filter" data-filter="Komediya">Komediya</button>
+      <button class="filter" data-filter="Drama">Drama</button>
+      <button class="filter" data-filter="Fantastika">Fantastika</button>
+      <button class="filter" data-filter="Serial">Seriallar</button>
+      <button class="filter" data-filter="Sevimlilar">♥ Sevimlilar</button>
+    </div>
+
+    <div class="result-line"><span id="resultCount">Kinolar yuklanmoqda...</span><span>Tanlangan kino to‘plami</span></div>
+    <div class="movie-grid" id="movieGrid"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <div>⌕</div><h3>Kino topilmadi</h3>
+      <p>Qidiruv yoki filtrni o‘zgartirib ko‘ring.</p>
+      <button class="secondary-btn" id="resetBtn">Filtrlarni tozalash</button>
+    </div>
+    <button class="load-more" id="loadMore">Yana kinolarni ko‘rsatish ↓</button>
+  </section>
+
+  <section class="promo">
+    <div class="promo-icon">▶</div>
+    <div><span class="eyebrow">CINEMA UZ TAVSIYASI</span><h2>Keyingi sevimli filmingiz<br>shu yerda bo‘lishi mumkin.</h2><p>Katalogni ko‘ring va yoqqan kinolaringizni sevimlilarga qo‘shing.</p></div>
+    <a href="#catalog" class="primary-btn">Katalogga o‘tish →</a>
+  </section>
+
+  <section class="about section" id="about">
+    <div><span class="eyebrow">BIZ HAQIMIZDA</span><h2>Kino — bu <span>hislar tili.</span></h2></div>
+    <p>CINEMA UZ — o‘zbek, rus va jahon filmlari haqida ma’lumot beruvchi katalog. Bu saytda kino posterlari, janrlar, reytinglar va qisqa tavsiflar bilan tanishishingiz, qidiruv orqali film topishingiz va sevimlilar ro‘yxatini yaratishingiz mumkin.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <a class="logo" href="#home">CINEMA<span>UZ</span></a>
+  <p>© 2026 CINEMA UZ. Kino materiallari tegishli huquq egalariga tegishli.</p>
+  <a href="#home">Yuqoriga ↑</a>
+</footer>
+
+<div class="modal-bg" id="movieModal">
+  <div class="modal movie-modal">
+    <button class="close" data-close="movieModal">×</button>
+    <img id="detailImage" alt="Kino posteri">
+    <div class="modal-info">
+      <span class="eyebrow" id="detailMeta"></span>
+      <h2 id="detailTitle"></h2>
+      <div class="detail-rating" id="detailRating"></div>
+      <p id="detailDescription"></p>
+      <div id="detailGenres" class="detail-genres"></div>
+      <button class="primary-btn" id="watchBtn">▶ Tomosha qilish</button>
+      <small class="note">Bu katalog demo versiyasi. Film ijrosi uchun litsenziyalangan video manbasi kerak.</small>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="loginModal">
+  <div class="modal login-modal">
+    <button class="close" data-close="loginModal">×</button>
+    <div class="login-symbol">▶</div>
+    <span class="eyebrow">CINEMA UZ HISOBI</span>
+    <h2>Xush kelibsiz!</h2>
+    <p>Sevimli kinolaringizni saqlash uchun ro‘yxatdan o‘ting.</p>
+    <form id="loginForm">
+      <label>Ismingiz<input name="name" required minlength="2" placeholder="Ismingizni kiriting"></label>
+      <label>Email<input name="email" type="email" required placeholder="example@mail.com"></label>
+      <button class="primary-btn" type="submit">Ro‘yxatdan o‘tish →</button>
+    </form>
+    <small class="note">Demo: ma’lumotlar ushbu brauzerda saqlanadi, serverga yuborilmaydi.</small>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
